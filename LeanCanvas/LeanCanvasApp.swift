@@ -1,17 +1,18 @@
-//
-//  LeanCanvasApp.swift
-//  LeanCanvas
-//
-//  Created by Алкександр Степанов on 14.01.2026.
-//
-
 import SwiftUI
+
+class AppDelegate: NSObject, UIApplicationDelegate {
+    func application(_ application: UIApplication, supportedInterfaceOrientationsFor window: UIWindow?) -> UIInterfaceOrientationMask {
+        return OrientationManager.shared.isHorizontalLock ? .portrait : .allButUpsideDown
+    }
+}
 
 @main
 struct LeanCanvasApp: App {
+    @UIApplicationDelegateAdaptor(AppDelegate.self) var appDelegate
+    
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            RootView()
         }
     }
 }
